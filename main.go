@@ -28,3 +28,26 @@ func main() {
 	fmt.Printf("Длительность фильма: %d ч %d мин %d сек\n", hour, minutes, sec)
 	fmt.Printf("Размер файла: %.2f Гб\n", convertFileSize)
 }
+
+func ticketPrice(price int, isEvening, isWeekend bool) int {
+	if isEvening {
+		price += 50
+	}
+	if isWeekend {
+		price += 100
+	}
+	return price
+}
+
+func formatReceipt(name string, ticketCount, price int) (string, int) {
+	total := ticketCount * price
+	receipt := fmt.Sprintf(
+		"Фильм: %s. Билетов: %d. Цена: %d руб. Итого: %d руб.",
+		name, ticketCount, price, total,
+	)
+	return receipt, total
+}
+
+func isAllowed(age, allowedAge int) bool {
+	return age >= allowedAge
+}
