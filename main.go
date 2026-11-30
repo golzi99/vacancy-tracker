@@ -27,6 +27,33 @@ func main() {
 	fmt.Printf("Итого: %.2f руб\n", total)
 	fmt.Printf("Длительность фильма: %d ч %d мин %d сек\n", hour, minutes, sec)
 	fmt.Printf("Размер файла: %.2f Гб\n", convertFileSize)
+
+	films := []string{"Темный рыцарь", "Мстители", "Джокер", "Дюна"}
+	shedule := []string{"10:00", "13:00", "16:00", "19:00"}
+	halls := 3
+	countRunes := 0
+
+	for i := 1; i <= halls; i++ {
+		fmt.Printf("Зал %d:\n", i)
+		for idx, film := range films {
+			for range film {
+				countRunes++
+			}
+			fmt.Printf("%s - %s runes: %d\n", shedule[idx], film, countRunes)
+			countRunes = 0
+		}
+	}
+
+search:
+	for i := 1; i <= halls; i++ {
+		for idx, film := range films {
+			if film == "Джокер" {
+				fmt.Println("")
+				fmt.Printf("%s - %s в Зале %d\n", shedule[idx], film, i)
+				break search
+			}
+		}
+	}
 }
 
 func ticketPrice(price int, isEvening, isWeekend bool) int {
