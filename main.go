@@ -54,6 +54,12 @@ search:
 			}
 		}
 	}
+
+	commands := []string{"play", "pause", "stop", "next", "prev", "volume_up", "volume_down", "info", "like", "quit", "share"}
+
+	for _, command := range commands {
+		handleGoFlixActions(command)
+	}
 }
 
 func ticketPrice(price int, isEvening, isWeekend bool) int {
@@ -77,4 +83,36 @@ func formatReceipt(name string, ticketCount, price int) (string, int) {
 
 func isAllowed(age, allowedAge int) bool {
 	return age >= allowedAge
+}
+
+func handleGoFlixActions(action string) {
+	switch action {
+	case "play", "pause", "stop", "next", "prev", "volume_up", "volume_down":
+		fmt.Println(action)
+	case "info":
+		fmt.Println("info")
+	case "like":
+		fmt.Println("like")
+	case "quit":
+		fmt.Println("quit")
+	case "share":
+		fmt.Println("share")
+	default:
+		fmt.Println("No action found")
+	}
+}
+
+func handleType(v interface{}) {
+	switch val := v.(type) {
+	case string:
+		fmt.Printf("%s - string\n", val)
+	case int:
+		fmt.Printf("%d - int\n", val)
+	case float64:
+		fmt.Printf("%.2f - float64\n", val)
+	case bool:
+		fmt.Printf("%v - bool\n", val)
+	default:
+		fmt.Printf("%v - unknown\n", val)
+	}
 }
