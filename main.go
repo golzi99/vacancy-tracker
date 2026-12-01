@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math/rand/v2"
+)
 
 func main() {
 	var age int
@@ -28,5 +31,27 @@ func main() {
 		fmt.Println("middle")
 	default:
 		fmt.Println("senior")
+	}
+
+	for i := 1; i <= 10; i++ {
+		fmt.Println(i * 7)
+	}
+
+	var total int
+	for i := 1; i <= 100; i++ {
+		total += i
+	}
+	fmt.Println(total)
+
+	answer := rand.IntN(100) + 1
+	var guess int
+	for {
+		fmt.Print("Угадай число ", answer, " ")
+		fmt.Scan(&guess)
+
+		if guess == answer {
+			fmt.Println("ПОБЕДА!")
+			break
+		}
 	}
 }
