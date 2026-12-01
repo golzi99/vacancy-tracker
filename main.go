@@ -2,19 +2,31 @@ package main
 
 import "fmt"
 
-const taxRate = 0.13
-
 func main() {
-	var totalTax float64
+	var age int
 
-	for i := 0; i < 3; i++ {
-		var salary float64
+	fmt.Print("Enter age: ")
+	fmt.Scan(&age)
 
-		fmt.Printf("Введите месячную зарплату сотрудника №%d: ", i+1)
-		fmt.Scan(&salary)
-
-		totalTax += salary * taxRate * 12
+	if age < 14 {
+		fmt.Println("Рано работать")
+	} else if age >= 14 && age <= 17 {
+		fmt.Println("Можно на подработку")
+	} else if age >= 18 {
+		fmt.Println("Можно на полный день")
 	}
 
-	fmt.Printf("Общая сумма налогов трех сотрудников за год: %.2f руб.\n", totalTax)
+	var salary int
+
+	fmt.Println("Какая твоя ЗП?")
+	fmt.Scan(&salary)
+
+	switch {
+	case salary < 200_000:
+		fmt.Println("junior")
+	case salary >= 200_000 && salary < 300_000:
+		fmt.Println("middle")
+	default:
+		fmt.Println("senior")
+	}
 }
