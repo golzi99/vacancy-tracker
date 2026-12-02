@@ -1,57 +1,23 @@
 package main
 
-import (
-	"fmt"
-	"math/rand/v2"
-)
+import "fmt"
 
 func main() {
-	var age int
-
-	fmt.Print("Enter age: ")
-	fmt.Scan(&age)
-
-	if age < 14 {
-		fmt.Println("Рано работать")
-	} else if age >= 14 && age <= 17 {
-		fmt.Println("Можно на подработку")
-	} else if age >= 18 {
-		fmt.Println("Можно на полный день")
+	langs := map[string]int{
+		"python": 100_000,
+		"ruby":   150_000,
+		"go":     200_000,
 	}
 
-	var salary int
+	var userLang string
 
-	fmt.Println("Какая твоя ЗП?")
-	fmt.Scan(&salary)
+	fmt.Print("Enter user language: ")
+	fmt.Scanln(&userLang)
 
-	switch {
-	case salary < 200_000:
-		fmt.Println("junior")
-	case salary >= 200_000 && salary < 300_000:
-		fmt.Println("middle")
-	default:
-		fmt.Println("senior")
-	}
-
-	for i := 1; i <= 10; i++ {
-		fmt.Println(i * 7)
-	}
-
-	var total int
-	for i := 1; i <= 100; i++ {
-		total += i
-	}
-	fmt.Println(total)
-
-	answer := rand.IntN(100) + 1
-	var guess int
-	for {
-		fmt.Print("Угадай число ", answer, " ")
-		fmt.Scan(&guess)
-
-		if guess == answer {
-			fmt.Println("ПОБЕДА!")
-			break
-		}
+	salary, ok := langs[userLang]
+	if !ok {
+		fmt.Println("You need to add a salary language")
+	} else {
+		fmt.Println("You have ", salary, " of ", userLang)
 	}
 }
