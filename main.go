@@ -1,24 +1,29 @@
 package main
 
 import (
-	"errors"
+	"cmp"
 	"fmt"
+	"slices"
 )
 
-type ValidationError struct {
-	Field string
-}
-
-func (e *ValidationError) Error() string {
-	return fmt.Sprintf("validation of %s failed", e.Field)
+func MinValue[T cmp.Ordered](x, y T) T {
+	if x < y {
+		return x
+	}
+	return y
 }
 
 func main() {
-	original := &ValidationError{Field: "email"}
-	err := fmt.Errorf("registration failed: %w", original)
+	fmt.Println(MinValue(3, 5))
+	fmt.Println(MinValue(3.6, 3.2))
+	fmt.Println(MinValue("dza", "ewqw"))
 
-	var found *ValidationError
-	if errors.As(err, &found) {
-		fmt.Println(found.Field)
-	}
+	salaries := []int{300_000, 250_000, 500_000}
+	slices.Sort(salaries)
+	fmt.Println(salaries)
+	fmt.Println(slices.Max(salaries))
+	fmt.Println(slices.Min(salaries))
+
+	skills := []string{"Go", "Python", "Java"}
+	fmt.Println(slices.Contains(skills, "Docker"))
 }
