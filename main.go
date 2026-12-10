@@ -1,29 +1,68 @@
 package main
 
 import (
-	"cmp"
+	"bufio"
 	"fmt"
+	"os"
 	"slices"
+	"sort"
+	"strconv"
+	"strings"
 )
 
-func MinValue[T cmp.Ordered](x, y T) T {
-	if x < y {
-		return x
-	}
-	return y
+type Vacancy struct {
+	Company string
+	Salary  int
+	Grade   string
 }
 
 func main() {
-	fmt.Println(MinValue(3, 5))
-	fmt.Println(MinValue(3.6, 3.2))
-	fmt.Println(MinValue("dza", "ewqw"))
+	var vacancies []Vacancy
 
-	salaries := []int{300_000, 250_000, 500_000}
-	slices.Sort(salaries)
-	fmt.Println(salaries)
-	fmt.Println(slices.Max(salaries))
-	fmt.Println(slices.Min(salaries))
+	scanner := bufio.NewScanner(os.Stdin)
+	for scanner.Scan() {
+		parts := strings.Fields(scanner.Text())
+		if len(parts) == 0 {
+			continue
+		}
+		switch parts[0] {
+		case "add":
+			if len(parts) < 4 {
+				fmt.Println("мало аргументов")
+				continue
+			}
+			salary, err := strconv.Atoi(parts[3])
+			if err != nil {
+				fmt.Println("ЗП указана неверно")
+				continue
+			}
 
-	skills := []string{"Go", "Python", "Java"}
-	fmt.Println(slices.Contains(skills, "Docker"))
+			vacancies = append(vacancies, Vacancy{parts[1], salary, parts[2]})
+		case "list":
+			for _, vacancy := range vacancies {
+				fmt.Println(vacancy)
+			}
+		case "top":
+			if len(parts) < 2 {
+				fmt.Println("мало аргументов")
+				continue
+			}
+
+			sorted := slices.Clone(vacancies)
+			sort.Slice(sorted, func(i, j int) bool {
+				return sorted[i].Salary > sorted[j].Salary
+			})
+
+			countList, err := strconv.Atoi(parts[1])
+			if err != nil {
+				fmt.Println("не понял сколко вакансий надо вывести")
+				continue
+			}
+			for i := 0; i < countList; i++ {
+				fmt.Println(sorted[i])
+			}
+		default:
+			fmt.Println("не знаю такую команду")
+		}
+	}
 }
