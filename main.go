@@ -27,12 +27,12 @@ func main() {
 		}
 		switch parts[0] {
 		case "add":
-			if len(parts) < 4 {
+			if len(parts) != 4 {
 				fmt.Println("мало аргументов")
 				continue
 			}
 			salary, err := strconv.Atoi(parts[3])
-			if err != nil {
+			if err != nil || salary <= 0 {
 				fmt.Println("ЗП указана неверно")
 				continue
 			}
@@ -43,8 +43,14 @@ func main() {
 				fmt.Println(vacancy)
 			}
 		case "top":
-			if len(parts) < 2 {
+			if len(parts) != 2 {
 				fmt.Println("мало аргументов")
+				continue
+			}
+
+			countList, err := strconv.Atoi(parts[1])
+			if err != nil {
+				fmt.Println("не понял сколко вакансий надо вывести")
 				continue
 			}
 
@@ -53,15 +59,8 @@ func main() {
 				return sorted[i].Salary > sorted[j].Salary
 			})
 
-			countList, err := strconv.Atoi(parts[1])
-			if err != nil {
-				fmt.Println("не понял сколко вакансий надо вывести")
-				continue
-			}
-
 			if countList > len(sorted) {
-				fmt.Println("Вакансий меньше чем требуемый топ")
-				continue
+				countList = len(sorted)
 			}
 
 			for i := 0; i < countList; i++ {
@@ -69,9 +68,14 @@ func main() {
 			}
 		case "exit":
 			fmt.Println("Выход из программы")
-			os.Exit(0)
+			return
 		default:
 			fmt.Println("не знаю такую команду")
 		}
+	}
+
+	if err := scanner.Err(); err != nil {
+		fmt.Println("Ошибка чтения ввода:", err)
+		return
 	}
 }
