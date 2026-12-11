@@ -58,9 +58,18 @@ func main() {
 				fmt.Println("не понял сколко вакансий надо вывести")
 				continue
 			}
+
+			if countList > len(sorted) {
+				fmt.Println("Вакансий меньше чем требуемый топ")
+				continue
+			}
+
 			for i := 0; i < countList; i++ {
 				fmt.Println(sorted[i])
 			}
+		case "exit":
+			fmt.Println("Выход из программы")
+			os.Exit(0)
 		default:
 			fmt.Println("не знаю такую команду")
 		}
